@@ -1,0 +1,181 @@
+<Page x:Class="AttackSharkR6.Pages.MacroPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Page.Background>
+        <SolidColorBrush Color="#060609"/>
+    </Page.Background>
+    <Grid Margin="28,24,28,28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ══ Page header ══════════════════════════════════════════════════ -->
+        <Grid Grid.Row="0" Margin="0,0,0,24">
+            <StackPanel>
+                <TextBlock Text="Macros" FontSize="22" FontWeight="Bold"
+                           Foreground="#E2E8F0"/>
+                <TextBlock Text="Grave, edite e envie macros para o mouse" FontSize="11"
+                           Foreground="#4A4A72" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ══ Main layout ══════════════════════════════════════════════════ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="230"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ── Editor panel ─────────────────────────────────────────── -->
+            <Border Grid.Column="0" Style="{StaticResource CardConfig}" Margin="0"
+                    Padding="18,16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Toolbar label -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,14">
+                        <Rectangle Width="3" Height="14" RadiusX="2" RadiusY="2" Margin="0,0,10,0"
+                                   VerticalAlignment="Center">
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#A78BFA" Offset="0"/>
+                                    <GradientStop Color="#6D28D9" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <TextBlock Text="MACRO EDITOR" Style="{StaticResource SectionLabel}" Margin="0"/>
+                    </StackPanel>
+
+                    <!-- Controls toolbar -->
+                    <StackPanel Grid.Row="1" Margin="0,0,0,12">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <Button x:Name="BtnGravar" Content="● Gravar" Height="32" Width="106"
+                                    Margin="0,0,6,0"
+                                    Style="{StaticResource BtnPrimario}" Click="BtnGravar_Click"/>
+                            <Button x:Name="BtnSalvar" Content="Salvar" Height="32" Width="84"
+                                    Margin="0,0,6,0"
+                                    Style="{StaticResource BtnSecundario}" Click="BtnSalvar_Click"/>
+                            <Button x:Name="BtnCarregar" Content="Carregar" Height="32" Width="94"
+                                    Style="{StaticResource BtnSecundario}" Click="BtnCarregar_Click"
+                                    ToolTip="Baixar macro do mouse para inspecionar"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Importar" Height="30" Width="84" Margin="0,0,6,0"
+                                    Style="{StaticResource BtnSecundario}" Click="BtnImportar_Click"/>
+                            <Button Content="Exportar" Height="30" Width="84" Margin="0,0,6,0"
+                                    Style="{StaticResource BtnSecundario}" Click="BtnExportar_Click"/>
+                            <Button Content="Deletar"  Height="30" Width="84"
+                                    Style="{StaticResource BtnDanger}" Click="BtnDeletar_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Steps list -->
+                    <Border Grid.Row="2" Background="#0A0A16" CornerRadius="8"
+                            BorderBrush="#1A1A2E" BorderThickness="1">
+                        <ListBox x:Name="ListSteps" Background="Transparent" BorderThickness="0"
+                                 Foreground="#94A3B8" FontSize="12" FontFamily="Consolas"
+                                 Padding="4">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Padding"          Value="12,6"/>
+                                    <Setter Property="Foreground"       Value="#64748B"/>
+                                    <Setter Property="Background"       Value="Transparent"/>
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="bg" Background="{TemplateBinding Background}"
+                                                        Padding="{TemplateBinding Padding}" CornerRadius="6">
+                                                    <ContentPresenter TextBlock.Foreground="{TemplateBinding Foreground}"
+                                                                      TextBlock.FontSize="12"
+                                                                      TextBlock.FontFamily="Consolas"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="bg" Property="Background" Value="#111120"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="bg" Property="Background" Value="#130E2A"/>
+                                                        <Setter Property="Foreground" Value="#A78BFA"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                        </ListBox>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ── Sidebar ──────────────────────────────────────────────── -->
+            <StackPanel Grid.Column="2">
+
+                <!-- Saved macros -->
+                <Border Style="{StaticResource CardConfig}">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Rectangle Width="3" Height="14" RadiusX="2" RadiusY="2" Margin="0,0,10,0"
+                                           VerticalAlignment="Center">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#A78BFA" Offset="0"/>
+                                            <GradientStop Color="#6D28D9" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <TextBlock Text="SALVAS" Style="{StaticResource SectionLabel}" Margin="0"/>
+                            </StackPanel>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Cursor="Hand" MouseLeftButtonDown="NovoMacro_Click"
+                                    Padding="8,4" Background="#130E2A" CornerRadius="20">
+                                <TextBlock Text="+ Novo" FontSize="11" Foreground="#A78BFA"
+                                           FontWeight="SemiBold"/>
+                            </Border>
+                        </Grid>
+                        <Border Background="#0A0A16" CornerRadius="8"
+                                BorderBrush="#1A1A2E" BorderThickness="1">
+                            <ListBox x:Name="ListMacros" Background="Transparent" BorderThickness="0"
+                                     MaxHeight="200" Padding="4"
+                                     SelectionChanged="ListMacros_Changed"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Properties -->
+                <Border Style="{StaticResource CardConfig}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <Rectangle Width="3" Height="14" RadiusX="2" RadiusY="2" Margin="0,0,10,0"
+                                       VerticalAlignment="Center">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#A78BFA" Offset="0"/>
+                                        <GradientStop Color="#6D28D9" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <TextBlock Text="PROPRIEDADES" Style="{StaticResource SectionLabel}" Margin="0"/>
+                        </StackPanel>
+
+                        <TextBlock Text="Macro ID" Style="{StaticResource SettingLabel}"
+                                   FontSize="11" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtMacroId" FontFamily="Consolas" Margin="0,0,0,14"/>
+
+                        <TextBlock Text="Key Delay (ms)" Style="{StaticResource SettingLabel}"
+                                   FontSize="11" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtDelay" Text="50" FontFamily="Consolas"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

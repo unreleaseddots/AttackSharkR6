@@ -1,0 +1,240 @@
+<Page x:Class="AttackSharkR6.Pages.PerformancePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Page.Background>
+        <SolidColorBrush Color="#060609"/>
+    </Page.Background>
+    <Grid Margin="28,24,28,28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ══ Page header ══════════════════════════════════════════════════ -->
+        <Grid Grid.Row="0" Margin="0,0,0,24">
+            <StackPanel>
+                <TextBlock Text="Performance" FontSize="22" FontWeight="Bold"
+                           Foreground="#E2E8F0"/>
+                <TextBlock Text="Configuração dos estágios de DPI" FontSize="11"
+                           Foreground="#4A4A72" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ══ DPI Card ══════════════════════════════════════════════════════ -->
+        <Border Grid.Row="1" Style="{StaticResource CardConfig}" VerticalAlignment="Top">
+            <StackPanel>
+
+                <!-- Section header -->
+                <Grid Margin="0,0,0,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Rectangle Width="3" Height="14" RadiusX="2" RadiusY="2" Margin="0,0,10,0"
+                                   VerticalAlignment="Center">
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#A78BFA" Offset="0"/>
+                                    <GradientStop Color="#6D28D9" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <TextBlock Text="DPI STAGES" Style="{StaticResource SectionLabel}" Margin="0"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Stages:" Style="{StaticResource SettingLabel}"
+                                   FontSize="11" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="CmbGrade" Width="68" Height="30"
+                                  SelectionChanged="CmbGrade_Changed">
+                            <ComboBoxItem Content="1"/>
+                            <ComboBoxItem Content="2"/>
+                            <ComboBoxItem Content="3"/>
+                            <ComboBoxItem Content="4"/>
+                            <ComboBoxItem Content="5"/>
+                            <ComboBoxItem Content="6" IsSelected="True"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Stage tiles -->
+                <Grid x:Name="GridStages" Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Stage 1 -->
+                    <StackPanel Grid.Column="0" Margin="4,0">
+                        <Border x:Name="Stage1Borda" Height="60" CornerRadius="8"
+                                Cursor="Hand" MouseLeftButtonDown="Stage_Click" Tag="0">
+                            <Border.Background><SolidColorBrush x:Name="Stage1Cor" Color="#EF4444"/></Border.Background>
+                            <Border.Effect><DropShadowEffect x:Name="Stage1Glow" Color="#EF4444" BlurRadius="0" ShadowDepth="0" Opacity="0"/></Border.Effect>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock x:Name="Stage1Txt" Text="1200" FontSize="14"
+                                           FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="DPI" FontSize="9" Foreground="#FFFFFF80"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Ellipse x:Name="Stage1Seta" Width="6" Height="6" Fill="#A78BFA"
+                                 Margin="0,6,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Stage 2 -->
+                    <StackPanel Grid.Column="1" Margin="4,0">
+                        <Border x:Name="Stage2Borda" Height="60" CornerRadius="8"
+                                Cursor="Hand" MouseLeftButtonDown="Stage_Click" Tag="1">
+                            <Border.Background><SolidColorBrush x:Name="Stage2Cor" Color="#22C55E"/></Border.Background>
+                            <Border.Effect><DropShadowEffect x:Name="Stage2Glow" Color="#22C55E" BlurRadius="0" ShadowDepth="0" Opacity="0"/></Border.Effect>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock x:Name="Stage2Txt" Text="2400" FontSize="14"
+                                           FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="DPI" FontSize="9" Foreground="#FFFFFF80"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Ellipse x:Name="Stage2Seta" Width="6" Height="6" Fill="Transparent"
+                                 Margin="0,6,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Stage 3 -->
+                    <StackPanel Grid.Column="2" Margin="4,0">
+                        <Border x:Name="Stage3Borda" Height="60" CornerRadius="8"
+                                Cursor="Hand" MouseLeftButtonDown="Stage_Click" Tag="2">
+                            <Border.Background><SolidColorBrush x:Name="Stage3Cor" Color="#3B82F6"/></Border.Background>
+                            <Border.Effect><DropShadowEffect x:Name="Stage3Glow" Color="#3B82F6" BlurRadius="0" ShadowDepth="0" Opacity="0"/></Border.Effect>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock x:Name="Stage3Txt" Text="3200" FontSize="14"
+                                           FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="DPI" FontSize="9" Foreground="#FFFFFF80"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Ellipse x:Name="Stage3Seta" Width="6" Height="6" Fill="Transparent"
+                                 Margin="0,6,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Stage 4 -->
+                    <StackPanel Grid.Column="3" Margin="4,0">
+                        <Border x:Name="Stage4Borda" Height="60" CornerRadius="8"
+                                Cursor="Hand" MouseLeftButtonDown="Stage_Click" Tag="3">
+                            <Border.Background><SolidColorBrush x:Name="Stage4Cor" Color="#EAB308"/></Border.Background>
+                            <Border.Effect><DropShadowEffect x:Name="Stage4Glow" Color="#EAB308" BlurRadius="0" ShadowDepth="0" Opacity="0"/></Border.Effect>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock x:Name="Stage4Txt" Text="5600" FontSize="14"
+                                           FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="DPI" FontSize="9" Foreground="#FFFFFF80"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Ellipse x:Name="Stage4Seta" Width="6" Height="6" Fill="Transparent"
+                                 Margin="0,6,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Stage 5 -->
+                    <StackPanel Grid.Column="4" Margin="4,0">
+                        <Border x:Name="Stage5Borda" Height="60" CornerRadius="8"
+                                Cursor="Hand" MouseLeftButtonDown="Stage_Click" Tag="4">
+                            <Border.Background><SolidColorBrush x:Name="Stage5Cor" Color="#06B6D4"/></Border.Background>
+                            <Border.Effect><DropShadowEffect x:Name="Stage5Glow" Color="#06B6D4" BlurRadius="0" ShadowDepth="0" Opacity="0"/></Border.Effect>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock x:Name="Stage5Txt" Text="8000" FontSize="14"
+                                           FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="DPI" FontSize="9" Foreground="#FFFFFF80"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Ellipse x:Name="Stage5Seta" Width="6" Height="6" Fill="Transparent"
+                                 Margin="0,6,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Stage 6 -->
+                    <StackPanel Grid.Column="5" Margin="4,0">
+                        <Border x:Name="Stage6Borda" Height="60" CornerRadius="8"
+                                Cursor="Hand" MouseLeftButtonDown="Stage_Click" Tag="5">
+                            <Border.Background><SolidColorBrush x:Name="Stage6Cor" Color="#EC4899"/></Border.Background>
+                            <Border.Effect><DropShadowEffect x:Name="Stage6Glow" Color="#EC4899" BlurRadius="0" ShadowDepth="0" Opacity="0"/></Border.Effect>
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock x:Name="Stage6Txt" Text="42000" FontSize="14"
+                                           FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Text="DPI" FontSize="9" Foreground="#FFFFFF80"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <Ellipse x:Name="Stage6Seta" Width="6" Height="6" Fill="Transparent"
+                                 Margin="0,6,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Slider + range labels -->
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="50" FontSize="10"
+                               Foreground="#4A4A72" VerticalAlignment="Center"/>
+                    <Slider x:Name="SliderDpi" Grid.Column="1"
+                            Minimum="50" Maximum="42000" Value="1200"
+                            ValueChanged="SliderDpi_Changed"/>
+                    <TextBlock Grid.Column="2" Text="42k" FontSize="10"
+                               Foreground="#4A4A72" VerticalAlignment="Center" TextAlignment="Right"/>
+                </Grid>
+
+                <!-- DPI value display + color swatch + save -->
+                <Border Background="#0A0A16" CornerRadius="8" Padding="16,12" Margin="0,12,0,16"
+                        BorderBrush="#1A1A2E" BorderThickness="1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="DPI SELECIONADO" FontSize="9" FontWeight="Bold"
+                                       Foreground="#3D3D6B"/>
+                            <TextBox x:Name="TxtDpiAtual" Text="1200"
+                                     FontSize="38" FontWeight="Bold" Margin="0,2,0,0"
+                                     Background="Transparent" BorderThickness="0"
+                                     CaretBrush="White" SelectionBrush="#6D28D9"
+                                     MaxLength="5"
+                                     PreviewTextInput="TxtDpiAtual_PreviewTextInput"
+                                     TextChanged="TxtDpiAtual_TextChanged">
+                                <TextBox.Foreground>
+                                    <SolidColorBrush x:Name="TxtDpiCor" Color="#A78BFA"/>
+                                </TextBox.Foreground>
+                                <TextBox.Effect>
+                                    <DropShadowEffect x:Name="DpiGlow" Color="#A78BFA"
+                                                      BlurRadius="22" ShadowDepth="0" Opacity="0.7"/>
+                                </TextBox.Effect>
+                            </TextBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0">
+                            <TextBlock Text="COR DO STAGE" FontSize="9" FontWeight="Bold"
+                                       Foreground="#3D3D6B" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                            <Border x:Name="SwatchCor" Width="44" Height="44" CornerRadius="8"
+                                    Cursor="Hand" ToolTip="Clique para alterar a cor do stage"
+                                    MouseLeftButtonDown="SwatchCor_Click">
+                                <Border.Background>
+                                    <SolidColorBrush x:Name="SwatchCorBrush" Color="#EF4444"/>
+                                </Border.Background>
+                                <Border.Effect>
+                                    <DropShadowEffect x:Name="SwatchGlow" Color="#EF4444"
+                                                      BlurRadius="14" ShadowDepth="0" Opacity="0.6"/>
+                                </Border.Effect>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Button x:Name="BtnSalvar" Content="Salvar no Mouse" Height="36"
+                        Style="{StaticResource BtnPrimario}" Click="BtnSalvar_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
